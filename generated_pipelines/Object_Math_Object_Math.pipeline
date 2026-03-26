@@ -1,0 +1,33 @@
+<!--Created by arivis Pro 4.4.0-->
+<pipeline created="2026-03-24T23:56:25" modified="2026-03-24T23:56:25" version="4.4" read_version="4.2" description="Intersect three channels using Object Math">
+  <operations>
+    <operation type-id="arivis.analysis.selection" id="arivis.analysis.selection1">
+      <outputs>[{"Channels":[{"v":1,"id":"arivis.analysis.selection1.0.0","p":null,"n":"Channel #1","a":true},{"v":1,"id":"arivis.analysis.selection1.0.1","p":null,"n":"Channel #2","a":true},{"v":1,"id":"arivis.analysis.selection1.0.2","p":null,"n":"Channel #3","a":true}]},{"Channels":[]},{"ObjectTags":[]}]</outputs>
+      <settings>{"FilePath":"","ImageSetId":"0","PixelSize":{"X":1.0,"Y":1.0,"Z":1.0},"PixelType":"UInt16","ChannelCount":3,"Bounds":{"X1":0,"X2":511,"Y1":0,"Y2":511,"Z1":0,"Z2":0,"T1":0,"T2":0},"FullBounds":{"X1":0,"X2":511,"Y1":0,"Y2":511,"Z1":0,"Z2":0,"T1":0,"T2":0},"Channels":"1;2;3","SelectionHint":"CurrentImageSet","Scaling":1.0,"ScalingIncludeZ":true,"CropInputData":false,"LegacyMode":false}</settings>
+    </operation>
+    <operation type-id="arivis.analysis.volume.ObjectMath" id="arivis.analysis.volume.ObjectMath1" name="Object Math">
+      <inputs>[{"ObjectTags":[]},{"ObjectTags":[]}]</inputs>
+      <outputs>[{}]</outputs>
+      <settings>{"Operation":"Union","ObjectNamePattern":"$t #$I ($o)"}</settings>
+    </operation>
+    <operation type-id="arivis.analysis.volume.ObjectMath" id="arivis.analysis.volume.ObjectMath2" name="Object Math">
+      <inputs>[{"ObjectTags":[]},{"ObjectTags":[]}]</inputs>
+      <outputs>[{}]</outputs>
+      <settings>{"Operation":"Union","ObjectNamePattern":"$t #$I ($o)"}</settings>
+    </operation>
+    <operation type-id="arivis.analysis.voxelresult" id="arivis.analysis.voxelresult1">
+      <inputs>[{"Channels":[{"v":1,"id":"arivis.analysis.selection1.0.0"}]}]</inputs>
+      <outputs>[{"Channels":[{"v":1,"id":"arivis.analysis.voxelresult1.0.0","p":"arivis.analysis.selection1.0.0","n":"Channel #1","a":true}]},{}]</outputs>
+      <settings>{"OutputMode":"TempDocument","UseAsObjectTarget":false,"AutoChannels":true,"UseCustomChannelNames":false,"OutputFilePath":"","OutputImageSetName":""}</settings>
+    </operation>
+    <operation type-id="arivis.analysis.endOfPipeline" id="arivis.analysis.endOfPipeline1">
+      <settings />
+    </operation>
+  </operations>
+  <layout>
+    <entry name="_viewpartstates">
+    </entry>
+
+  </layout>
+  <features><![CDATA[{"Version":"3.1","Features":[]}]]></features>
+</pipeline>

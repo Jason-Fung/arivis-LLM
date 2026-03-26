@@ -1,0 +1,23 @@
+# Core
+langchain>=0.3.0,<0.4
+langchain-core>=0.3.0,<0.4
+langchain-community>=0.3.0,<0.4
+langchain-ollama>=0.2.0,<0.4
+langchain-chroma>=0.2.0,<0.3
+langchain-huggingface>=0.1.0,<0.3
+langchain-text-splitters>=0.3.0,<0.4
+
+# Vector store
+chromadb>=0.5.0,<1.0
+
+# Embeddings
+sentence-transformers>=3.0.0,<4.0
+
+# PDF parsing
+PyMuPDF>=1.24.0,<2.0
+
+# UI
+gradio>=5.0.0,<6.0
+
+# XML parsing (stdlib, but listed for clarity)
+lxml>=5.0.0,<6.0

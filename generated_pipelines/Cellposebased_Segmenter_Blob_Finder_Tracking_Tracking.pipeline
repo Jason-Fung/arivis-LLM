@@ -1,0 +1,42 @@
+<!--Created by arivis Pro 4.4.0-->
+<pipeline created="2026-03-18T21:42:28" modified="2026-03-18T21:42:28" version="4.4" read_version="4.2" description="Pipeline to track moving cells and count engulfing particles by segmenting cells with Cellpose-based Segmenter, particles with Blob Finder, and tracking both.">
+  <operations>
+    <operation type-id="arivis.analysis.selection" id="arivis.analysis.selection1">
+      <outputs>[{"Channels":[{"v":1,"id":"arivis.analysis.selection1.0.0","p":null,"n":"Channel #1","a":true}]},{"Channels":[]},{"ObjectTags":[]}]</outputs>
+      <settings>{"FilePath":"","ImageSetId":"0","PixelSize":{"X":1.0,"Y":1.0,"Z":1.0},"PixelType":"UInt16","ChannelCount":1,"Bounds":{"X1":0,"X2":511,"Y1":0,"Y2":511,"Z1":0,"Z2":0,"T1":0,"T2":0},"FullBounds":{"X1":0,"X2":511,"Y1":0,"Y2":511,"Z1":0,"Z2":0,"T1":0,"T2":0},"Channels":"1","SelectionHint":"CurrentImageSet","Scaling":1.0,"ScalingIncludeZ":true,"CropInputData":false,"LegacyMode":false}</settings>
+    </operation>
+    <operation type-id="arivis.analysis.segmentation.CellposeSegmentationOperation" id="arivis.analysis.segmentation.CellposeSegmentationOperation1" name="Cellpose-based Segmenter">
+      <inputs>[{"Channels":[{"v":1,"id":"arivis.analysis.selection1.0.0"}]},{"Channels":[]}]</inputs>
+      <outputs>[{"ObjectTags":[{"v":1,"id":"arivis.analysis.segmentation.CellposeSegmentationOperation1.0.0","p":null,"n":"Cellpose-based Segmenter","a":true,"cm":2,"c":"Cyan"}]}]</outputs>
+      <settings>{"Model":"CP","ExternalModelFilePath":null,"DiameterActive":false,"UseOptimizedBorderOverlap":true,"Diameter":30.0,"LowerQuantile":0.01,"UpperQuantile":0.99,"FlowThreshold":0.4,"ProbabilityThreshold":0.0,"MinSizeFilterActive":true,"MinSize":{"Value":100.0,"Type":1},"PerformPlaneWise":true,"Connectivity":"FullXY","AllowHoles":false,"ObjectNamePattern":"$t #$I ($o)","SmoothNetworkOutput":true,"SmoothNetworkOutputSigma":2.4,"UseFlowThreshold":true}</settings>
+    </operation>
+    <operation type-id="arivis.analysis.segmentation.BlobFinder" id="arivis.analysis.segmentation.BlobFinder1" name="Blob Finder">
+      <inputs>[{"Channels":[{"v":1,"id":"arivis.analysis.selection1.0.0"}]}]</inputs>
+      <outputs>[{"ObjectTags":[{"v":1,"id":"arivis.analysis.segmentation.BlobFinder1.0.0","p":null,"n":"Blob Finder","a":true,"cm":2,"c":"Cyan"}]}]</outputs>
+      <settings>{"Diameter":5.0,"Level":0.04,"Threshold":0.2,"Normalization":"FirstTimePointGlobal","Minimum":0.0,"Maximum":0.0,"PerformPlaneWise":false,"Connectivity":"FullXY","AllowHoles":false,"ObjectNamePattern":"$t #$I ($o)","UseExponentialNormalization":true}</settings>
+    </operation>
+    <operation type-id="arivis.analysis.tracking.Tracking" id="arivis.analysis.tracking.Tracking1" name="Tracking">
+      <inputs>[{"ObjectTags":[]},{}]</inputs>
+      <outputs>[{},{}]</outputs>
+      <settings>{"MaximumSpeed":10.0,"MaximumGap":1,"TrackingMode":"NearestNeighbor"}</settings>
+    </operation>
+    <operation type-id="arivis.analysis.tracking.Tracking" id="arivis.analysis.tracking.Tracking2" name="Tracking">
+      <inputs>[{"ObjectTags":[]},{}]</inputs>
+      <outputs>[{},{}]</outputs>
+      <settings>{"MaximumSpeed":10.0,"MaximumGap":1,"TrackingMode":"NearestNeighbor"}</settings>
+    </operation>
+    <operation type-id="arivis.analysis.store.StoreObjects" id="arivis.analysis.store.StoreObjects1">
+      <inputs>[{}]</inputs>
+      <settings>{"NamePattern":"$n","TagPattern":"$n","TagsToAdd":null,"TagsToDelete":["Cellpose-based Segmenter"],"PreserveAllTags":false,"MeshSegments":false,"KeepOnUndo":false}</settings>
+    </operation>
+    <operation type-id="arivis.analysis.endOfPipeline" id="arivis.analysis.endOfPipeline1">
+      <settings />
+    </operation>
+  </operations>
+  <layout>
+    <entry name="_viewpartstates">
+    </entry>
+    <entry name="arivis.analysis.store.StoreObjects1">[]</entry>
+  </layout>
+  <features><![CDATA[{"Version":"3.1","Features":[]}]]></features>
+</pipeline>

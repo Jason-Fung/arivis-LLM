@@ -1,0 +1,37 @@
+<!--Created by arivis Pro 4.4.0-->
+<pipeline created="2026-03-13T20:42:17" modified="2026-03-13T20:42:17" version="4.4" read_version="4.2" description="Count puncta inside each cell by segmenting cells and tracing neurites.">
+  <operations>
+    <operation type-id="arivis.analysis.selection" id="arivis.analysis.selection1">
+      <outputs>[{"Channels":[{"v":1,"id":"arivis.analysis.selection1.0.0","p":null,"n":"Channel #1","a":true}]},{"Channels":[]},{"ObjectTags":[]}]</outputs>
+      <settings>{"FilePath":"","ImageSetId":"0","PixelSize":{"X":1.0,"Y":1.0,"Z":1.0},"PixelType":"UInt16","ChannelCount":1,"Bounds":{"X1":0,"X2":511,"Y1":0,"Y2":511,"Z1":0,"Z2":0,"T1":0,"T2":0},"FullBounds":{"X1":0,"X2":511,"Y1":0,"Y2":511,"Z1":0,"Z2":0,"T1":0,"T2":0},"Channels":"1","SelectionHint":"CurrentImageSet","Scaling":1.0,"ScalingIncludeZ":true,"CropInputData":false,"LegacyMode":false}</settings>
+    </operation>
+    <operation type-id="arivis.analysis.segmentation.BlobFinder" id="arivis.analysis.segmentation.BlobFinder1" name="Blob Finder">
+      <inputs>[{"Channels":[{"v":1,"id":"arivis.analysis.selection1.0.0"}]}]</inputs>
+      <outputs>[{"ObjectTags":[{"v":1,"id":"arivis.analysis.segmentation.BlobFinder1.0.0","p":null,"n":"Blob Finder","a":true,"cm":2,"c":"Cyan"}]}]</outputs>
+      <settings>{"Diameter":8.94137214137216,"Level":0.04,"Threshold":0.2,"Normalization":"FirstTimePointGlobal","Minimum":0.0,"Maximum":13803.0,"PerformPlaneWise":false,"Connectivity":"FullXY","AllowHoles":false,"ObjectNamePattern":"$t #$I ($o)","UseExponentialNormalization":true}</settings>
+    </operation>
+    <operation type-id="arivis.analysis.segmentation.NeuronTracer" id="arivis.analysis.segmentation.NeuronTracer1" name="Neurite Tracer">
+      <inputs>[{"Channels":[{"v":1,"id":"arivis.analysis.selection1.0.0"}]}]</inputs>
+      <outputs>[{"ObjectTags":[{"v":1,"id":"arivis.analysis.segmentation.NeuronTracer1.0.0","p":null,"n":"Neurite Tracer","a":true,"cm":2,"c":"Cyan"}]}]</outputs>
+      <settings>{"ObjectNamePattern":"$t #$I ($o)","TracingMethod":"App2","LowerDiameter":529.1666666666666,"UpperDiameter":3968.7499999999995,"TubularitySensitivity":25.5,"TubularityThreshold":0.1,"CorrelationThreshold":0.8,"LowerThreshold":89.25,"MaxSimplificationError":66.14583333333333,"SmoothingIterations":5,"MinLength":2645.833333333333,"KeepOnlyTracesWithCellBody":false}</settings>
+    </operation>
+    <operation type-id="arivis.analysis.volume.FeatureFilter" id="arivis.analysis.volume.FeatureFilter1" name="Object Feature Filter">
+      <inputs>[{"ObjectTags":[]}]</inputs>
+      <outputs>[{}]</outputs>
+      <settings>{"FilterParts":[{"Mode":"Type","Feature1":{"FeatureId":"arivis.analysis.features.type","ValueIndex":0},"Feature2":null,"Comparison":"GreatherThan","CompareValue1":0.0,"CompareValue2":1.0,"CompareString":""},{"Mode":"SingleFeature","Feature1":null,"Feature2":null,"Comparison":"GreatherThan","CompareValue1":0.0,"CompareValue2":1.0,"CompareString":""}]}</settings>
+    </operation>
+    <operation type-id="arivis.analysis.store.StoreObjects" id="arivis.analysis.store.StoreObjects1">
+      <inputs>[{}]</inputs>
+      <settings>{"NamePattern":"$n","TagPattern":"$n","TagsToAdd":null,"TagsToDelete":["Blob Finder"],"PreserveAllTags":false,"MeshSegments":false,"KeepOnUndo":false}</settings>
+    </operation>
+    <operation type-id="arivis.analysis.endOfPipeline" id="arivis.analysis.endOfPipeline1">
+      <settings />
+    </operation>
+  </operations>
+  <layout>
+    <entry name="_viewpartstates">
+    </entry>
+    <entry name="arivis.analysis.store.StoreObjects1">[]</entry>
+  </layout>
+  <features><![CDATA[{"Version":"3.1","Features":[]}]]></features>
+</pipeline>
